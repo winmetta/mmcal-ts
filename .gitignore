@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+
+# Build-time copies made by packages/ts/scripts/sync-docs.mjs
+packages/ts/README.md
+packages/ts/LICENSE
