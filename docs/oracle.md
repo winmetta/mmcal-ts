@@ -33,10 +33,11 @@ Source: Myanmar wall calendars for 2026 and 2027, photos shared by Facebook user
 - **New moons:** 25 days, likewise exactly equal to the port's.
 - **Leap-month labels:** the 2026 print marks 29 June as the First Waso full moon day, 14 July as the First Waso new moon day and 29 July as the Second Waso full moon day, and the 2027 print marks 18 July as the (single) Waso full moon day. The port's month keys and Burmese names give the same labels.
 - **Thadingyut 2026 and 2027:** the full moon is on 26 October 2026 and 15 October 2027, the port's dates. Both prints mark the day before as the first office-closed day of the Thadingyut holiday span (25 October 2026, 14 October 2027), which matches timeanddate.com's dates.
+- **Month names near Thingyan (not changed):** the prints label some Tagu and Kason days with an Early or Late prefix (ဦး or နောင်း/နှောင်း), and the two prints do not follow one rule. The 2027 print writes နှောင်းတန်ခူး on 7 April, before New Year's Day, and ဦးတန်ခူး from New Year's Day (17 April) to 5 May; the 2026 print writes plain တန်ခူး on 18 March, 1 April and 15 April, နောင်းတန်ခူး on 2 April and ဦးကဆုန်လ on 16 April. The package keeps the engine's names: `late-tagu` and `late-kason` before Thingyan, plain `tagu` and `kason` after, so 21 April 2027 shows တန်ခူး where the 2027 print shows ဦးတန်ခူး. This is a display difference only; the day, moon phase and month length agree. Decided 2026-12-14; revisit if a printed almanac settles one convention.
 
 **What the prints do not verify:**
 
-- Only moon dates. The Myanmar day numbers, month names near Thingyan, Sabbath days and the year-type rules were not checked against them.
+- Only moon dates were checked. The Myanmar day numbers, Sabbath days and the year-type rules were not checked against them. The month names near Thingyan were compared, and the package deliberately differs from the prints (see above).
 - The dates were transcribed by hand from photos, so a transcription error is possible. The dates that settle the Thadingyut gaps were read again on the 2026 and 2027 October pages.
 - Only 2026 and 2027, years which a prediction rule decides. Print calendars are usually produced with the same family of calculations, so agreement is not independent evidence that the algorithm is right.
 - The 2018 to 2020 watat years are still not covered.
