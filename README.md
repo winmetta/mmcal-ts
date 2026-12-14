@@ -6,6 +6,8 @@ Myanmar calendar calculations in strict TypeScript, with no runtime dependencies
 
 The supported range is **1 January 1900 to 31 December 2100** (Gregorian). Outside it, functions throw `CalendarRangeError`.
 
+This is a limit of this package, not of the algorithm. The mmcal algorithm and its era tables reach much further back and ahead. The package stops at these years because they are the years that are verified: the port is compared with mmcal on every day from 1900 to 2100, and the dates checked against outside sources are all from recent years. Dates later than 2100 are not refused because they are impossible, but because nothing here checks them, and predictions get less reliable the further ahead they go. The range is two constants (`MIN_YEAR` and `MAX_YEAR` in `packages/ts/src/jdn.ts`); if you need other years, open an issue.
+
 ## Install and use
 
 Not published to npm yet. From a checkout: `cd packages/ts && npm ci && npm run build`.
@@ -49,7 +51,7 @@ The engine does not know what a Sabbath is. `isSabbath(date, rule)` and `isSabba
 
 ## Accuracy and testing
 
-The port agrees with Yan Naing Aye's reference implementation on every day from 1900 to 2100 (`tests/mmcal-reference.test.ts`). That shows the port is faithful, not that the algorithm is right. `docs/oracle.md` records what has been compared with outside sources and where they disagree. No printed almanac has been used yet.
+The port agrees with Yan Naing Aye's reference implementation on every day from 1900 to 2100 (`tests/mmcal-reference.test.ts`). That shows the port is faithful, not that the algorithm is right. `docs/algorithm.md` explains how the engine works in our own words, so the method stays documented even if the original article goes offline. `docs/oracle.md` records what has been compared with outside sources and where they disagree. No printed almanac has been used yet.
 
 ## Licence and credits
 
