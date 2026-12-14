@@ -59,6 +59,24 @@ describe("Sabbath rule (mmcal: days 8, 15, 23 and the last day of the month)", (
   });
 });
 
+describe("default rule", () => {
+  it("is the four-day rule (RULE_MMCAL) when no rule is passed", () => {
+    for (const month of [1, 7, 10]) {
+      for (const d of gregorianMonth(2024, month)) {
+        expect(isSabbath(d), `${d.gregorian.month}-${d.gregorian.day}`).toBe(isSabbath(d, RULE_MMCAL));
+        expect(isSabbathEve(d)).toBe(isSabbathEve(d, RULE_MMCAL));
+      }
+    }
+  });
+
+  it("can be overridden: the 14th is a Sabbath only with the six-day rule", () => {
+    const g = toGregorian(1386, "waso", 14);
+    const d = fromGregorian(g.year, g.month, g.day);
+    expect(isSabbath(d)).toBe(false);
+    expect(isSabbath(d, RULE_WITH_FOURTEENTH)).toBe(true);
+  });
+});
+
 describe("configurable rules", () => {
   it("the six-day variant adds the 14th of each fortnight to mmcal's days", () => {
     const g = toGregorian(1386, "waso", 14);

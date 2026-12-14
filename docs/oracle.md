@@ -1,6 +1,6 @@
 # Oracle and cross-check status
 
-Checked 2026-12-13. **No printed almanac has been used yet**, so nothing here verifies the calendar itself. Treat every result as "agrees with" or "disagrees with" another computer program or a secondary web source.
+Checked 2026-12-13 and 2026-12-14. **No almanac has been used yet.** Two printed wall calendars were used for the moon dates of 2026 and 2027 (see below), but they are not independent of the algorithm, so nothing here verifies the calendar itself. Treat every result as "agrees with" or "disagrees with" another computer program, a secondary web source or a hand-transcribed print.
 
 ## Faithfulness to mmcal
 
@@ -13,17 +13,33 @@ Sources: the timeanddate.com holiday pages for Waso and Thadingyut full moon day
 - **Waso full moon:** all 11 dates on the timeanddate.com page (2015, 2016, 2018, 2019, 2021 to 2027) agree with the port. The Customs page gives Wednesday 9 July 2025, which also agrees.
 - **Thadingyut full moon:** the port agrees for 2015, 2016, 2021, 2022, 2023 and 2024. It disagrees with timeanddate.com in these years:
 
-  | Year | Port   | timeanddate.com | Likely reason (unconfirmed)                                                        |
-  | ---- | ------ | --------------- | ---------------------------------------------------------------------------------- |
-  | 2018 | 24 Oct | 23 Oct          | the page may list the first day of the holiday span, not the full moon             |
-  | 2019 | 13 Oct | 12 Oct          | same                                                                               |
-  | 2020 | 31 Oct | 1 Oct           | 1 Oct is an astronomical full moon; the Myanmar date is a month later (watat year) |
-  | 2026 | 26 Oct | 25 Oct          | may be the first day of the holiday span                                           |
-  | 2027 | 15 Oct | 14 Oct          | same                                                                               |
+  | Year | Port   | timeanddate.com | Likely reason (unconfirmed)                                                            |
+  | ---- | ------ | --------------- | -------------------------------------------------------------------------------------- |
+  | 2018 | 24 Oct | 23 Oct          | the page may list the first day of the holiday span, not the full moon                 |
+  | 2019 | 13 Oct | 12 Oct          | same                                                                                   |
+  | 2020 | 31 Oct | 1 Oct           | 1 Oct is an astronomical full moon; the Myanmar date is a month later (watat year)     |
+  | 2026 | 26 Oct | 25 Oct          | **settled:** the 2026 print shows the holiday starting 25 Oct, the full moon on 26 Oct |
+  | 2027 | 15 Oct | 14 Oct          | **settled:** the 2027 print shows the holiday starting 14 Oct, the full moon on 15 Oct |
 
-  The Customs page lists a three-day Thadingyut span, 5 to 7 October 2025; the port puts the full moon on 6 October, in the middle. A one-day-early listing is therefore plausible, but this needs an almanac to settle.
+  The Customs page lists a three-day Thadingyut span, 5 to 7 October 2025; the port puts the full moon on 6 October, in the middle. For 2026 and 2027 the printed calendars settle the one-day gaps in the port's favour: both print the Thadingyut full moon on the port's date and mark the day before it as the first day of the office-closed span (see the next section). timeanddate.com is probably listing the first day of the span. 2018, 2019 and 2020 are not covered by the prints and stay open.
 
 - **Other 2025 spans on the Customs page:** the port puts the Tabaung full moon on 13 March 2025 (span 12 to 14 March) and the Tazaungmon full moon on 4 November 2025 (span 3 to 4 November), both inside the listed spans. Thingyan: Akyo 13, Akya 14, Akyat 15, Atat 16, New Year's Day 17 April 2025, matching the listed 13 to 21 April span.
+
+## Printed wall calendars, 2026 and 2027 (`tests/oracle.test.ts`)
+
+Source: Myanmar wall calendars for 2026 and 2027, photos shared by Facebook users. The moon dates were transcribed by hand from the photos on 2026-12-14. The publishers are unknown. The photos are not in the repo, only the transcribed dates.
+
+- **Full moons:** 25 days (13 in 2026, 12 in 2027). The port's full moon days for 2026 and 2027 are exactly these dates, no more and no fewer.
+- **New moons:** 25 days, likewise exactly equal to the port's.
+- **Leap-month labels:** the 2026 print marks 29 June as the First Waso full moon day, 14 July as the First Waso new moon day and 29 July as the Second Waso full moon day, and the 2027 print marks 18 July as the (single) Waso full moon day. The port's month keys and Burmese names give the same labels.
+- **Thadingyut 2026 and 2027:** the full moon is on 26 October 2026 and 15 October 2027, the port's dates. Both prints mark the day before as the first office-closed day of the Thadingyut holiday span (25 October 2026, 14 October 2027), which matches timeanddate.com's dates.
+
+**What the prints do not verify:**
+
+- Only moon dates. The Myanmar day numbers, month names near Thingyan, Sabbath days and the year-type rules were not checked against them.
+- The dates were transcribed by hand from photos, so a transcription error is possible. The dates that settle the Thadingyut gaps were read again on the 2026 and 2027 October pages.
+- Only 2026 and 2027, years which a prediction rule decides. Print calendars are usually produced with the same family of calculations, so agreement is not independent evidence that the algorithm is right.
+- The 2018 to 2020 watat years are still not covered.
 
 ## Other npm packages (throwaway scripts outside the repo, not dependencies)
 
@@ -37,4 +53,4 @@ Compared for every day from 1900-01-01 to 2100-12-31 with `thetkarit` 1.0.12 and
 
 ## What would settle it
 
-A printed almanac (for example from a monastery or a published Myanmar almanac) covering a few Waso, Thadingyut and Thingyan dates in different years, in particular the Thadingyut years above and the 2018 to 2020 watat years.
+A printed almanac (for example from a monastery or a published Myanmar almanac) covering a few Waso, Thadingyut and Thingyan dates in different years, in particular the 2018 to 2020 watat years and years well before and after 2026 and 2027.

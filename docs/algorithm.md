@@ -98,6 +98,6 @@ Thingyan, the water festival, comes from the solar year alone. The start of the 
 
 - It does not follow any single published almanac. It models how the calendar has been kept, plus a rule that predicts the future.
 - For years after the present, the watat decision is a prediction. The Myanmar Calendar Advisory Board has never published a precise rule for adding the intercalary month, so a prediction can differ from the almanac when that year comes.
-- It does not decide public holidays, Sabbath days or holy days. Those are separate, configurable layers on top (`sabbath.ts`, `holydays.ts`).
+- It does not decide public holidays, Sabbath days or holy days. Those are separate, configurable layers on top (`sabbath.ts`, `holydays.ts`). The Sabbath layer defaults to the four-day rule (fortnight days 8, 15, 23 and the last day of the month). That default follows a Win Metta decision, and teachers may still change it by passing another rule.
 
 See `docs/oracle.md` for what the port has been checked against and where it disagrees with outside sources.

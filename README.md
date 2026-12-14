@@ -29,7 +29,7 @@ d.month; // "waso"
 monthNameOf(d, "my"); // "ဝါဆို"
 d.moonPhase; // "full"
 d.fortnightDay; // 15
-isSabbath(d, RULE_MMCAL); // true: you must choose a rule, there is no default
+isSabbath(d); // true: the default is the four-day rule (RULE_MMCAL); pass a rule to change it
 wasoFullMoon(1386); // { year: 2024, month: 7, day: 20 }
 ```
 
@@ -45,13 +45,13 @@ Other functions: `toGregorian(year, month, day)`, `yearInfo(year)`, `wasoFullMoo
 
 ### Sabbath and holy days are separate from the engine
 
-The engine does not know what a Sabbath is. `isSabbath(date, rule)` and `isSabbathEve(date, rule)` take a rule table (`SabbathRule`) and there is **no default**; which convention to follow is for teachers to decide. Two presets are exported: `RULE_MMCAL` (fortnight days 8, 15, 23 and the last day of the month, as in mmcal) and `RULE_WITH_FOURTEENTH` (adds the 14th of each fortnight; not in mmcal).
+The engine does not know what a Sabbath is. `isSabbath(date, rule?)` and `isSabbathEve(date, rule?)` take an optional rule table (`SabbathRule`). When you leave it out, the default is `RULE_MMCAL`: fortnight days 8, 15, 23 and the last day of the month, four days a month, as in mmcal. The default follows a Win Metta decision; teachers may still choose another convention by passing their own rule. A second preset, `RULE_WITH_FOURTEENTH`, adds the 14th of each fortnight (not in mmcal).
 
 `HOLY_DAYS` is a data table keyed by (month, moon phase) with plain names only: the Kason, Waso, Thadingyut, Tazaungmon and Tabaung full moons. It has no doctrinal descriptions. Pass your own table to `holyDaysOn(date, table)` to change it.
 
 ## Accuracy and testing
 
-The port agrees with Yan Naing Aye's reference implementation on every day from 1900 to 2100 (`tests/mmcal-reference.test.ts`). That shows the port is faithful, not that the algorithm is right. `docs/algorithm.md` explains how the engine works in our own words, so the method stays documented even if the original article goes offline. `docs/oracle.md` records what has been compared with outside sources and where they disagree. No printed almanac has been used yet.
+The port agrees with Yan Naing Aye's reference implementation on every day from 1900 to 2100 (`tests/mmcal-reference.test.ts`). That shows the port is faithful, not that the algorithm is right. `docs/algorithm.md` explains how the engine works in our own words, so the method stays documented even if the original article goes offline. `docs/oracle.md` records what has been compared with outside sources and where they disagree. No almanac has been used yet; two printed wall calendars (moon dates of 2026 and 2027 only) agree with the port, but they are not independent of the algorithm.
 
 ## Licence and credits
 
