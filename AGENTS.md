@@ -6,7 +6,7 @@ This repository holds `@winmetta/myanmar-calendar`, a TypeScript port of the Mya
 
 - `packages/ts/src/engine.ts`, `era.ts`: the algorithm and the era and exception tables, ported unchanged. **Do not change constants or tables** without an almanac or the mmcal source as justification. `tests/mmcal-reference.test.ts` pins every day 1900 to 2100 to mmcal's output.
 - `packages/ts/src/calendar.ts`: public API (`fromGregorian`, `toGregorian`, `yearInfo`, `thingyan`, range checks). Range is 1900 to 2100 CE.
-- `packages/ts/src/sabbath.ts`, `holydays.ts`: conventions, kept out of the engine. The Sabbath rule has **no default**: which convention to use is for Win Metta teachers. Holy-day entries are only uncontroversial (month, moon phase) pairs, with no doctrinal descriptions, and no government public holidays.
+- `packages/ts/src/sabbath.ts`, `holydays.ts`: conventions, kept out of the engine. The Sabbath rule defaults to the four-day `RULE_MMCAL` (a Win Metta decision, 2026-12-14), and callers can pass another rule; teachers may still change the convention. Holy-day entries are only uncontroversial (month, moon phase) pairs, with no doctrinal descriptions, and no government public holidays.
 - `packages/ts/src/names.ts`: English and Myanmar Unicode names. Follow the `burmese-pali-orthography` skill and the "Myanmar, not Burma" rule in `../AGENTS.md`.
 - `docs/oracle.md`: what has been checked against outside sources and what disagrees.
 
