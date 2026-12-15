@@ -1,6 +1,6 @@
 # Git hooks, run by lefthook (https://lefthook.dev). Install once per clone: lefthook install
-# They use tools from mise (see mise.toml and the org bootstrap). CI (job `checks`) runs the
-# tests, typecheck and build on every pull request; the hooks here are the fast checks.
+# They use tools pinned in mise.toml (run `mise install`). CI (job `checks`) runs these same hooks
+# on every file, plus a gitleaks scan of the history, the tests and the build, on every pull request.
 
 pre-commit:
   parallel: true
@@ -15,7 +15,7 @@ pre-commit:
       glob: ".github/workflows/*.{yml,yaml}"
       run: actionlint {staged_files}
     typecheck:
-      glob: "packages/ts/{src,tests}/**/*.ts"
+      glob: "packages/ts/{src,tests}/*.ts"
       run: npm --prefix packages/ts run typecheck
     gitleaks:
       run: gitleaks git --staged --redact

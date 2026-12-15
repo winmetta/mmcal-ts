@@ -37,11 +37,21 @@ typecheck:
 build:
     npm run build --prefix packages/ts
 
-# Everything CI runs, in CI's order: test, typecheck, build.
+# Run the pre-commit hooks on every file: Markdown lint and format, actionlint, typecheck (needs the mise tools and `just setup`).
 [group('quality')]
-check: test typecheck build
+lint:
+    lefthook run pre-commit --all-files
+
+# Everything CI runs, in CI's order: lint (includes typecheck), secret scan of the history, test, build.
+[group('quality')]
+check: lint secrets-history test build
 
 # Scan staged changes for secrets (needs gitleaks).
 [group('quality')]
 secrets:
     gitleaks git --staged --redact
+
+# Scan the whole git history for secrets (needs gitleaks).
+[group('quality')]
+secrets-history:
+    gitleaks git --redact --no-banner
