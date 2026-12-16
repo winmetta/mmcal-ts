@@ -37,7 +37,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/winmetta/mmcal-ts.git",
+    "url": "git+https://github.com/winmetta/mmcal-ts.git",
     "directory": "packages/ts"
   },
   "devDependencies": {
