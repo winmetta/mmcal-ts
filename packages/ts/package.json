@@ -1,6 +1,6 @@
 {
   "name": "@winmetta/myanmar-calendar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Myanmar calendar calculations (Cool-Emerald algorithm): year, month, moon phase, watat, Thingyan, Sabbath and holy days. Calculated, not official.",
   "type": "module",
   "sideEffects": false,
