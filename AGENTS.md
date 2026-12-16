@@ -21,3 +21,4 @@ This repository holds `@winmetta/myanmar-calendar`, a TypeScript port of the Mya
 - Keep the licence and credits to Yan Naing Aye and the Cool-Emerald article in `LICENSE`, `README.md` and source headers.
 - Oracle data is partial and secondary until a printed almanac is used; do not describe the calendar as verified.
 - Conventional Commits; run `local-change-review` before committing. Publishing to npm, repo settings and rulesets need the user's explicit confirmation.
+- Releases: a `v<version>` tag runs `.github/workflows/release.yml`, which stages the package with npm trusted publishing, and a maintainer approves it with 2FA. The steps and the one-time npm setup are in `docs/releasing.md`. No `just` recipe publishes.

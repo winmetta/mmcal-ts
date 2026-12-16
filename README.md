@@ -10,7 +10,7 @@ This is a limit of this package, not of the algorithm. The mmcal algorithm and i
 
 ## Install and use
 
-Not published to npm yet. From a checkout: `cd packages/ts && npm ci && npm run build`.
+`npm install @winmetta/myanmar-calendar`. To build from a checkout instead: `cd packages/ts && npm ci && npm run build`.
 
 ```ts
 import {
